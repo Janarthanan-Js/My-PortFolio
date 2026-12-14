@@ -6,13 +6,26 @@
   <title>Janarthanan JS - ECE student and full-stack developer</title>
   <meta name="description" content="Portfolio of Janarthanan JS: web apps, backend with Node.js, and embedded hardware projects.">
 
+  <!-- CHANGED: own share-preview tags (LinkedIn / WhatsApp / Twitter) instead of Bolt's default image.
+       To use a custom 1200x630 banner later: add og-image.png next to index.html,
+       point og:image + twitter:image at it, and set twitter:card to summary_large_image. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://janarthananjsportfolio.vercel.app/">
+  <meta property="og:title" content="Janarthanan JS - ECE student and full-stack developer">
+  <meta property="og:description" content="I build web apps and the hardware they talk to. Projects in React, Node.js, embedded systems and PCB design.">
+  <meta property="og:image" content="https://janarthananjsportfolio.vercel.app/profile.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Janarthanan JS - ECE student and full-stack developer">
+  <meta name="twitter:description" content="I build web apps and the hardware they talk to. Projects in React, Node.js, embedded systems and PCB design.">
+  <meta name="twitter:image" content="https://janarthananjsportfolio.vercel.app/profile.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
 /* ==========================================================
-   style.css (v6 - dark circuit theme, one flat background colour)
+   style.css (v7 - dark circuit theme, one flat background colour)
    Change colors and fonts in :root and the whole site follows.
    To change the background, edit --bg only.
    ========================================================== */
@@ -88,6 +101,8 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
 .btn:hover { background: rgba(240, 184, 74, 0.15); border-color: var(--gold); color: #fff; }
 .btn-primary { background: var(--gold); border-color: var(--gold); color: #1b2a14; }
 .btn-primary:hover { background: var(--gold-soft); color: #1b2a14; }
+/* NEW: smaller button used inside project cards (Live demo / GitHub) */
+.btn-sm { padding: .4rem 1rem; font-size: .9rem; border-radius: 6px; }
 
 /* ---------- Profile card: tilted ID card with a photo inside ---------- */
 .profile { position: relative; width: clamp(240px, 24vw, 310px); display: flex; flex-direction: column; align-items: center; }
@@ -135,6 +150,9 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
 .tags { list-style: none; margin: .4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
 .tags li { padding: .15rem .7rem; border: 1px solid rgba(240, 184, 74, 0.55); border-radius: 999px; font-size: .85rem; color: var(--gold-soft); background: rgba(11, 18, 32, 0.45); }
 
+/* NEW: row of link buttons at the bottom of a project card */
+.links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
+
 /* ---------- Skills: IC chips that "power on" ---------- */
 .hint { color: var(--muted); margin: -1rem 0 2rem; }
 .skill-list { display: grid; gap: 2.5rem; }
@@ -167,6 +185,7 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
 /* ---------- About / Contact / Footer ---------- */
 .about { max-width: 62ch; }
 .about-text { margin: 0; font-size: 1.15rem; }
+.about-text + .about-text { margin-top: 1rem; }   /* NEW: spacing between About paragraphs */
 .cta { display: inline-block; margin-bottom: 1.5rem; padding-bottom: .2rem; font: 800 clamp(1.8rem, 5vw, 3.4rem)/1.1 var(--font-head); color: var(--ink); text-decoration: none; border-bottom: 3px solid var(--gold); transition: color .2s, border-color .2s; }
 .cta:hover { color: var(--gold-soft); border-color: var(--gold-soft); }
 #contact { padding-bottom: 3rem; }
@@ -195,9 +214,6 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
 }
 
   </style>
-  <meta property="og:image" content="https://bolt.new/static/og_default.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
 </head>
 <body>
 
@@ -254,6 +270,10 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
           <h3><a href="https://github.com/Janarthanan-Js/Chef-Gemini" target="_blank" rel="noopener">Chef-Gemini</a></h3>
           <p>A React-based recipe discovery app: enter the ingredients you already have and get creative meal suggestions back, powered by the Gemini API. Built to make meal planning easier and cut food waste.</p>
           <ul class="tags"><li>React</li><li>JavaScript</li><li>Gemini API</li><li>HTML</li><li>CSS</li></ul>
+          <!-- Live demo button only; the title link above goes to GitHub -->
+          <div class="links">
+            <a class="btn btn-primary btn-sm" href="https://chef-gemini-1.onrender.com/" target="_blank" rel="noopener">Live demo</a>
+          </div>
         </article>
         <article class="project">
           <h3><a href="https://github.com/Janarthanan-Js" target="_blank" rel="noopener">Knee Osteoarthritis Screening</a></h3>
@@ -288,6 +308,8 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
       <h2>About</h2>
       <div class="about">
         <p class="about-text">I'm an Electronics and Communication Engineering student who enjoys building useful things end to end: a backend API, the interface on top, and sometimes the circuit board underneath. My goal is to become a skilled software developer and ship products people actually use.</p>
+        <!-- NEW: what I'm doing now + what I'm looking for -->
+        <p class="about-text">Right now I'm deepening my backend skills with Node.js and Express, while keeping one foot in hardware with PCB design and embedded projects. I'm looking for an internship where I can learn from a real team and contribute to something people use.</p>
       </div>
     </section>
 
