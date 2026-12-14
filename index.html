@@ -107,11 +107,14 @@
     (function () {
       var TO = "jsjanarthanan6@gmail.com";
       var SUBJECT = "Hello from your portfolio";
-      var cta = document.getElementById("cta-mail");
-      cta.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(TO) +
-                 "&su=" + encodeURIComponent(SUBJECT);
-      cta.target = "_blank";
-      cta.rel = "noopener";
+      var url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(TO) +
+                "&su=" + encodeURIComponent(SUBJECT);
+      var links = document.querySelectorAll('#cta-mail, #contact-links a[href^="mailto:"]');
+      links.forEach(function (a) {
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener";
+      });
     })();
   </script>
 </body>
