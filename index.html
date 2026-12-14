@@ -5,43 +5,249 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Janarthanan JS - ECE student and full-stack developer</title>
   <meta name="description" content="Portfolio of Janarthanan JS: web apps, backend with Node.js, and embedded hardware projects.">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Janarthanan JS - ECE student and full-stack developer">
+  <meta property="og:description" content="Portfolio of Janarthanan JS: web apps, backend with Node.js, and embedded hardware projects.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23f0b84a'%3EJ%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
-
+  <!-- ============ STYLES (change colors at the top, in :root) ============ -->
   <style>
-    #resume-btn, #resume-btn-2, #nav-resume { display: none !important; }
+/* ==========================================================
+   style.css (v5 - dark circuit theme, one flat background colour)
+   Change colors and fonts in :root and the whole site follows.
+   To change the background, edit --bg only.
+   ========================================================== */
+
+:root {
+  --bg:       #0f172a;   /* THE background: deep slate (used everywhere) */
+  --bg-deep:  #0b1220;   /* slightly darker, only for the header and chip bodies */
+  --panel:    rgba(255, 255, 255, 0.05);   /* subtle card tint on top of --bg */
+  --ink:      #f1f5f9;   /* main text (off-white) */
+  --muted:    #94a3b8;   /* secondary text */
+  --line:     rgba(241, 245, 249, 0.14);
+  --gold:     #f0b84a;   /* the single bright accent */
+  --gold-soft:#ffd98a;
+
+  --font-head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+
+  --max: 1040px;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+[hidden] { display: none !important; }
+
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.05rem/1.65 var(--font-body); }
+
+a { color: var(--gold-soft); text-underline-offset: 3px; }
+a:hover { color: #fff; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+  padding: .9rem max(1.25rem, calc((100% - var(--max)) / 2));
+  background: rgba(11, 18, 32, 0.9); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font: 800 1.15rem var(--font-head); color: var(--gold-soft); text-decoration: none; }
+.site-header nav { display: flex; gap: 1.4rem; align-items: center; }
+.site-header nav a { color: var(--muted); text-decoration: none; }
+.site-header nav a:hover { color: var(--gold-soft); }
+.site-header nav .nav-resume { color: var(--gold-soft); border: 1px solid rgba(240, 184, 74, 0.6); padding: .1rem .85rem; border-radius: 999px; }
+.site-header nav .nav-resume:hover { background: rgba(240, 184, 74, 0.15); color: #fff; }
+.progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 0; background: var(--gold); box-shadow: 0 0 12px 1px rgba(240, 184, 74, 0.8); }
+
+/* ---------- Layout ---------- */
+main, .site-footer { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+.section { padding: 4.5rem 0 1rem; }
+h2 { font: 800 2rem/1.2 var(--font-head); margin: 0 0 2rem; }
+h2::after { content: ""; display: block; width: 0; height: 4px; margin-top: .6rem; border-radius: 2px; background: var(--gold); box-shadow: 0 0 12px rgba(240, 184, 74, .6); transition: width .9s cubic-bezier(.2, .7, .2, 1); }
+h2.in::after { width: 120px; }
+h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
+
+/* ---------- Hero: full-width, live hardware + software board behind the text ---------- */
+.hero { position: relative; overflow: hidden; min-height: calc(100svh - 58px); display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+#board { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Soft fade of the background colour behind the text so the words stay readable */
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 80% at 20% 50%, rgba(15, 23, 42, 0.92), transparent 70%); }
+.hero-inner { position: relative; z-index: 1; width: 100%; max-width: var(--max); margin: 0 auto; padding: 4rem 1.25rem; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
+.hero-text { min-width: 0; }
+
+.status { display: inline-flex; align-items: center; gap: .6rem; margin: 0 0 1.5rem; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(11, 18, 32, 0.7); color: var(--muted); font-size: .95rem; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 10px 3px rgba(255, 217, 138, 0.7); animation: blink 2s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+
+.hero h1 { font: 800 clamp(2.2rem, 6.6vw, 4.9rem)/.95 var(--font-head); letter-spacing: -0.03em; margin: 0 0 1.2rem; }
+@media (min-width: 761px) { .hero h1 { white-space: nowrap; } }
+.tagline { font: 600 clamp(1.3rem, 3.2vw, 2.1rem)/1.25 var(--font-head); color: var(--gold-soft); max-width: 24ch; margin: 0 0 1.2rem; }
+.lead { max-width: 54ch; color: var(--muted); font-size: 1.15rem; margin: 0 0 2.2rem; }
+
+.actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+.btn { display: inline-block; padding: .75rem 1.4rem; border-radius: 8px; border: 1.5px solid rgba(240, 184, 74, 0.6); color: var(--gold-soft); font-weight: 500; text-decoration: none; background: rgba(11, 18, 32, 0.5); transition: background .2s, color .2s, border-color .2s; }
+.btn:hover { background: rgba(240, 184, 74, 0.15); border-color: var(--gold); color: #fff; }
+.btn-primary { background: var(--gold); border-color: var(--gold); color: #1b2a14; }
+.btn-primary:hover { background: var(--gold-soft); color: #1b2a14; }
+
+/* ---------- Profile card: tilted ID card with a photo inside ---------- */
+.profile { position: relative; width: clamp(240px, 24vw, 310px); display: flex; flex-direction: column; align-items: center; }
+.profile-ring { position: absolute; left: 50%; top: 46%; width: 125%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid rgba(240, 184, 74, 0.16); pointer-events: none; }
+.profile-ring::after { content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 1px dashed rgba(240, 184, 74, 0.14); }
+.profile-card {
+  position: relative; width: 100%; padding: 1rem 1.1rem 1.1rem;
+  background: var(--bg-deep); border: 1.5px solid rgba(240, 184, 74, 0.6); border-radius: 22px;
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.45);
+  transform: rotate(3deg); transition: transform .4s ease;
+}
+.profile-card:hover { transform: rotate(0deg); }
+.pc-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem .8rem; }
+.pc-row:first-child { margin-bottom: .9rem; }
+.pc-row:last-child { margin-top: .9rem; }
+.pc-tag { display: flex; align-items: center; gap: .4rem; white-space: nowrap; font: 500 .68rem/1 ui-monospace, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-soft); }
+.pc-right { margin-left: auto; color: var(--muted); }
+.pc-name { color: var(--ink); }
+.pc-role { font-size: .6rem; }
+.pc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 8px 2px rgba(255, 217, 138, 0.7); animation: blink 2s ease-in-out infinite; }
+.pc-coord { position: absolute; top: -1.4rem; right: -.4rem; font: .68rem/1 ui-monospace, Consolas, monospace; letter-spacing: .16em; color: var(--muted); }
+.pc-foot { margin-top: 1.6rem; font: .68rem/1 ui-monospace, Consolas, monospace; letter-spacing: .22em; color: var(--muted); }
+
+.avatar { position: relative; margin: 0; width: 100%; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: var(--panel); display: grid; place-items: center; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-initials { font: 800 5rem var(--font-head); color: var(--gold-soft); letter-spacing: -0.03em; }
+
+/* ---------- Projects: panels with a cursor spotlight and tilt ---------- */
+.project-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.25rem; }
+.project {
+  display: flex; flex-direction: column; gap: .6rem; padding: 1.6rem;
+  border-radius: var(--radius); border: 1px solid var(--line);
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, -60%), rgba(240, 184, 74, 0.2), transparent 65%), var(--panel);
+  transition: border-color .2s, transform .15s ease-out; will-change: transform;
+}
+.project:hover { border-color: rgba(240, 184, 74, 0.75); }
+.project:first-child { grid-column: 1 / -1; padding: 2.2rem; }          /* first project is wider and bigger */
+.project:first-child h3 { font-size: 1.7rem; }
+.project:first-child p { font-size: 1.15rem; max-width: 60ch; }
+.project h3 { margin: 0; }
+.project h3 a { color: var(--ink); text-decoration: none; }
+.project h3 a:hover { color: var(--gold-soft); text-decoration: underline; }
+.project p { margin: 0; color: var(--muted); flex: 1; }
+
+.tags { list-style: none; margin: .4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.tags li { padding: .15rem .7rem; border: 1px solid rgba(240, 184, 74, 0.55); border-radius: 999px; font-size: .85rem; color: var(--gold-soft); background: rgba(11, 18, 32, 0.45); }
+
+/* ---------- Skills: IC chips that "power on" ---------- */
+.hint { color: var(--muted); margin: -1rem 0 2rem; }
+.skill-list { display: grid; gap: 2.5rem; }
+.skill-group h3 { color: var(--muted); font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.1rem 1.7rem; padding: 0 10px; }
+.chip {
+  position: relative; min-height: 106px; padding: .9rem 1rem .8rem 1.7rem;
+  display: flex; flex-direction: column; justify-content: space-between; gap: .6rem;
+  text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+  background: var(--bg-deep); border: 1px solid var(--line); border-radius: 6px;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.chip::before, .chip::after { content: ""; position: absolute; top: 12px; bottom: 12px; width: 9px; background: repeating-linear-gradient(to bottom, #8b9a92 0 7px, transparent 7px 14px); opacity: .55; transition: opacity .2s; }
+.chip::before { left: -9px; }
+.chip::after  { right: -9px; }
+.chip-led { position: absolute; top: .85rem; left: .75rem; width: 9px; height: 9px; border-radius: 50%; background: #3a4a5c; transition: background .2s, box-shadow .2s; }
+.chip-name { font: 800 1.2rem/1.2 var(--font-head); }
+.chip-status { display: grid; font-size: .85rem; line-height: 1.35; }          /* idle + note stacked in one cell */
+.chip-idle, .chip-note { grid-area: 1 / 1; transition: opacity .25s, transform .25s; }
+.chip-idle { color: var(--muted); }
+.chip-note { color: var(--gold-soft); opacity: 0; transform: translateY(6px); }
+.chip:hover, .chip:focus-visible, .chip.on { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 24px rgba(240, 184, 74, 0.28); transform: translateY(-3px); }
+.chip:hover::before, .chip:hover::after, .chip:focus-visible::before, .chip:focus-visible::after, .chip.on::before, .chip.on::after {
+  background: repeating-linear-gradient(to bottom, var(--gold) 0 7px, transparent 7px 14px); opacity: 1;
+}
+.chip:hover .chip-led, .chip:focus-visible .chip-led, .chip.on .chip-led { background: var(--gold-soft); box-shadow: 0 0 10px 3px rgba(255, 217, 138, 0.85); }
+.chip:hover .chip-idle, .chip:focus-visible .chip-idle, .chip.on .chip-idle { opacity: 0; transform: translateY(-6px); }
+.chip:hover .chip-note, .chip:focus-visible .chip-note, .chip.on .chip-note { opacity: 1; transform: none; }
+
+/* ---------- About / Contact / Footer ---------- */
+.about { max-width: 62ch; }
+.about-text { margin: 0; font-size: 1.15rem; }
+.about .btn { margin-top: 1.5rem; }
+.cta { display: inline-block; margin-bottom: 1.5rem; padding-bottom: .2rem; font: 800 clamp(1.8rem, 5vw, 3.4rem)/1.1 var(--font-head); color: var(--ink); text-decoration: none; border-bottom: 3px solid var(--gold); transition: color .2s, border-color .2s; }
+.cta:hover { color: var(--gold-soft); border-color: var(--gold-soft); }
+#contact { padding-bottom: 3rem; }
+.contact-links { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 1.2rem; }
+.icon-link { display: grid; place-items: center; width: 56px; height: 56px; border: 1.5px solid rgba(240, 184, 74, 0.5); border-radius: 14px; background: var(--bg-deep); color: var(--gold-soft); transition: background .2s, border-color .2s, color .2s, transform .2s; }
+.icon-link svg { width: 26px; height: 26px; }
+.icon-link:hover, .icon-link:focus-visible { background: rgba(240, 184, 74, 0.15); border-color: var(--gold); color: #fff; transform: translateY(-3px); }
+.site-footer { padding: 3.5rem 1.25rem 2rem; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 1000px) { .hero-inner { gap: 2rem; } }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2.5rem; }
+  .profile { order: -1; width: min(280px, 78vw); margin: 0 auto; }
+  .profile-ring, .pc-coord { display: none; }
+  .pc-tag { letter-spacing: .1em; }
+  .avatar-initials { font-size: 3.5rem; }
+  .site-header nav { gap: 1rem; font-size: .95rem; }
+}
+
+/* Respect people who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dot, .pc-dot { animation: none; }
+  .project { transition: border-color .2s; }
+  h2::after { transition: none; }
+  * { transition: none !important; }
+}
   </style>
+  <noscript><style>h2::after { width: 120px; }</style></noscript>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Janarthanan JS",
+  "jobTitle": "Electronics and Communication Engineering student and full-stack developer",
+  "email": "jsjanarthanan6@gmail.com",
+  "sameAs": [
+    "https://github.com/Janarthanan-Js",
+    "https://www.linkedin.com/in/janarthanan-js-4aa9b237b/",
+    "https://leetcode.com/u/Janarthanan_Js/"
+  ]
+}
+  </script>
 </head>
 <body>
 
   <header class="site-header">
-    <a class="brand" href="#top" data-text="name">Janarthanan JS</a>
+    <a class="brand" href="#top">Janarthanan JS</a>
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a class="nav-resume" id="nav-resume" href="#" hidden>Resume</a>
     </nav>
     <div class="progress" aria-hidden="true"></div>
   </header>
 
+  <!-- ============ HERO ============ -->
   <section class="hero" id="top">
     <canvas id="board" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <div class="hero-text">
-        <p class="status"><span class="dot"></span><span data-text="status">Open to internships</span></p>
-        <h1 data-text="name">Janarthanan JS</h1>
-        <p class="tagline" data-text="headline">Full-Stack Developer</p>
-        <p class="lead" data-text="intro">I build web applications and embedded systems with a focus on user experience and performance.</p>
+        <p class="status"><span class="dot"></span><span>Open to internships and collaborations</span></p>
+        <h1>Janarthanan JS</h1>
+        <p class="tagline">I build web apps and the hardware they talk to.</p>
+        <p class="lead">An ECE student passionate about both software development and hardware engineering. I build software applications, explore embedded systems, and design PCBs to turn innovative ideas into real-world solutions.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#projects">See my projects</a>
-          <a class="btn" id="resume-btn" href="#" hidden>Download resume</a>
-          <a class="btn" id="github-btn" href="https://github.com/Janarthanan-Js" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://github.com/Janarthanan-Js" target="_blank" rel="noopener">GitHub</a>
           <a class="btn" href="#contact">Get in touch</a>
         </div>
       </div>
@@ -53,9 +259,10 @@
             <span class="pc-tag">PROFILE_01</span>
             <span class="pc-tag pc-right"><i class="pc-dot"></i>ONLINE</span>
           </div>
-          <figure class="avatar" id="avatar"></figure>
+          <!-- Photo: keep the file next to this page. Change src if your file has another name. -->
+          <figure class="avatar" id="avatar"><img src="profile.png" alt="Photo of Janarthanan JS"></figure>
           <div class="pc-row">
-            <span class="pc-tag pc-name" data-text="name">Janarthanan JS</span>
+            <span class="pc-tag pc-name">Janarthanan JS</span>
             <span class="pc-tag pc-right pc-role">DEVELOPER / ENGINEER</span>
           </div>
         </div>
@@ -66,73 +273,343 @@
 
   <main>
 
+    <!-- ============ PROJECTS (edit the text directly) ============ -->
     <section id="projects" class="section">
       <h2>Projects</h2>
-      <div id="project-list" class="project-list"></div>
+      <div class="project-list">
+        <article class="project">
+          <h3><a href="https://github.com/Janarthanan-Js/Chef-Gemini" target="_blank" rel="noopener">Chef-Gemini</a></h3>
+          <p>Developed a React-based recipe discovery application that helps users generate creative meal ideas based on the ingredients they have available. Users can enter ingredients and receive recipe suggestions, making meal planning easier and reducing food waste.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Api Integration</li></ul>
+        </article>
+        <article class="project">
+          <h3><a href="https://github.com/Janarthanan-Js/SmartRoomMonitor-PCB-design-" target="_blank" rel="noopener">Smart Room Monitor PCB design</a></h3>
+          <p>The Smart Room Environment Monitor is an embedded hardware project designed to monitor environmental parameters such as temperature, humidity, and atmospheric pressure. The PCB integrates an ESP32 module, a BME280 sensor interface, and an OLED display interface into a compact board. It is designed using KiCad with the goal of creating a practical, manufacturable embedded system.</p>
+          <ul class="tags"><li>KiCad</li><li>PCB Design</li></ul>
+        </article>
+        <article class="project">
+          <h3><a href="https://github.com/Janarthanan-Js" target="_blank" rel="noopener">Knee Osteoarthritis Screening</a></h3>
+          <p>Image model that grades knee X-rays from KL0 to KL4, exported to TFLite.</p>
+          <ul class="tags"><li>Python</li><li>MobileNetV2</li><li>TensorFlow Lite</li><li>Keras</li></ul>
+        </article>
+        <article class="project">
+          <h3><a href="https://www.linkedin.com/feed/update/urn:li:activity:7434534708300038144/" target="_blank" rel="noopener">Automated Alarm System</a></h3>
+          <p>Developed an Automated Alarm System focused on safety, real-time detection, and smart alerts. This project enhanced our practical knowledge in sensors, microcontrollers, and system integration.</p>
+          <ul class="tags"><li>Arduino</li><li>Ultrasonic Sensor</li><li>Buzzer</li><li>LEDs</li></ul>
+        </article>
+        <article class="project">
+          <h3><a href="https://github.com/Janarthanan-Js/LabStock" target="_blank" rel="noopener">Labstock</a></h3>
+          <p>Developed an App that empowers college lab administrators, instructors, lab assistants, and students to seamlessly catalog, track, borrow, inspect, and maintain electronic components, microcontrollers, development boards, sensors, and bench instrumentation.</p>
+          <ul class="tags"><li>TypeScript</li><li>JavaScript</li></ul>
+        </article>
+      </div>
     </section>
 
+    <!-- ============ SKILLS ============ -->
     <section id="skills" class="section">
       <h2>Skills</h2>
       <p class="hint">Hover or tap a chip to power it on.</p>
-      <div id="skill-list" class="skill-list"></div>
-    </section>
-
-    <section id="about" class="section">
-      <h2>About</h2>
-      <div class="about">
-        <div>
-          <p class="about-text" data-text="about">I am a passionate full-stack developer with experience in building web applications and embedded systems. I focus on creating user-friendly interfaces and efficient backend solutions.</p>
-          <a class="btn btn-primary" id="resume-btn-2" href="#" hidden>Download resume</a>
+      <div class="skill-list">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <div class="chips">
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">C</span>
+              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Developed an Automated Alarm System using C on Arduino.</span></span>
+            </button>
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">C++</span>
+              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Solved problems on LeetCode and HackerRank using C++.</span></span>
+            </button>
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">Python</span>
+              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Developed a knee osteoarthritis screening model using MobileNetV2 and TensorFlow Lite.</span></span>
+            </button>
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">JavaScript</span>
+              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Developed KitKat-3D Website by integrating HTML, CSS, and JavaScript for a responsive and interactive user experience.</span></span>
+            </button>
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">TypeScript</span>
+              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Developed a TypeScript-based Pizza Ordering System</span></span>
+            </button>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Web</h3>
+          <div class="chips">
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">Node.js</span>
+              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Backend runtime for my web apps.</span></span>
+            </button>
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">React</span>
+              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Developed a React-based recipe discovery application that helps users generate creative meal ideas based on the ingredients they have available.</span></span>
+            </button>
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">HTML</span>
+              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Designed and structured web pages for various projects.</span></span>
+            </button>
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">CSS</span>
+              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Styled web pages for various projects.</span></span>
+            </button>
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">MySQL</span>
+              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Managed databases for various projects.</span></span>
+            </button>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Tools</h3>
+          <div class="chips">
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">Git</span>
+              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Used for version control in various projects.</span></span>
+            </button>
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">VS Code</span>
+              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Primary code editor for development.</span></span>
+            </button>
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">KiCad</span>
+              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Designed my ESP32 dev board PCB.</span></span>
+            </button>
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">LTspice</span>
+              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Used for circuit simulation and analysis.</span></span>
+            </button>
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">GitHub</span>
+              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Hosted and collaborated on projects using GitHub.</span></span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section">
+      <h2>About</h2>
+      <div class="about">
+        <p class="about-text">I&#x27;m an Electronics and Communication Engineering student who enjoys building useful things end to end: a backend API, the interface on top, and sometimes the circuit board underneath. My goal is to become a skilled software developer and ship products people actually use.</p>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
     <section id="contact" class="section">
       <h2>Contact</h2>
-      <a class="cta" id="cta-mail" href="mailto:jsjanarthanan6@gmail.com">Let's build something together</a>
-      <div class="contact-links" id="contact-links"></div>
+      <a class="cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jsjanarthanan6%40gmail.com&amp;su=Hello%20from%20your%20portfolio" target="_blank" rel="noopener">Let's build something together</a>
+      <div class="contact-links">
+        <a class="icon-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jsjanarthanan6%40gmail.com&amp;su=Hello%20from%20your%20portfolio" target="_blank" rel="noopener" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></a>
+        <a class="icon-link" href="https://github.com/Janarthanan-Js" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+        <a class="icon-link" href="https://www.linkedin.com/in/janarthanan-js-4aa9b237b/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg></a>
+        <a class="icon-link" href="https://leetcode.com/u/Janarthanan_Js/" target="_blank" rel="noopener" aria-label="LeetCode" title="LeetCode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3.5L5.8 13.2v3l3.8 3.8h3"/><path d="M12 12.5h8"/></svg></a>
+      </div>
     </section>
 
   </main>
 
   <footer class="site-footer">
-    <span>&copy; <span id="year"></span> <span data-text="name">Janarthanan JS</span></span>
+    <span>&copy; <span id="year">2026</span> Janarthanan JS</span>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- ============ SCRIPT: effects only (all content above is plain HTML) ============ -->
   <script>
     (function () {
-      var SUBJECT = "Hello from your portfolio";
-      var LEETCODE = "https://leetcode.com/u/Janarthanan_Js/";
-      var gmail = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(SITE.email) +
-                  "&su=" + encodeURIComponent(SUBJECT);
+      var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      var line = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
-      var icons = {
-        mail: '<svg ' + line + '><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>',
-        github: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>',
-        linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg>',
-        leetcode: '<svg ' + line + '><path d="M15.5 3.5L5.8 13.2v3l3.8 3.8h3"/><path d="M12 12.5h8"/></svg>'
-      };
+      document.getElementById("year").textContent = new Date().getFullYear();
 
-      var items = [
-        ["Email", gmail, icons.mail],
-        ["GitHub", SITE.github, icons.github],
-        ["LinkedIn", SITE.linkedin, icons.linkedin],
-        ["LeetCode", LEETCODE, icons.leetcode]
-      ];
-      document.getElementById("contact-links").innerHTML = items
-        .filter(function (i) { return i[1]; })
-        .map(function (i) {
-          return '<a class="icon-link" href="' + i[1] + '" target="_blank" rel="noopener" aria-label="' + i[0] + '" title="' + i[0] + '">' + i[2] + '</a>';
-        })
-        .join("");
+      document.querySelectorAll(".chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var on = chip.classList.toggle("on");
+          chip.setAttribute("aria-pressed", String(on));
+        });
+      });
 
-      var cta = document.getElementById("cta-mail");
-      cta.href = gmail;
-      cta.target = "_blank";
-      cta.rel = "noopener";
+      var avatar = document.getElementById("avatar");
+      var img = avatar.querySelector("img");
+      function showInitials() { avatar.innerHTML = '<span class="avatar-initials">JJ</span>'; }
+      if (img) {
+        img.addEventListener("error", showInitials);
+        if (img.complete && img.naturalWidth === 0) showInitials();
+      }
+
+      document.querySelectorAll(".project").forEach(function (card) {
+        card.addEventListener("pointermove", function (e) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty("--x", e.clientX - r.left + "px");
+          card.style.setProperty("--y", e.clientY - r.top + "px");
+          if (!reduceMotion) {
+            var rx = (0.5 - (e.clientY - r.top) / r.height) * 8;
+            var ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+            card.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+          }
+        });
+        card.addEventListener("pointerleave", function () {
+          card.style.removeProperty("--x");
+          card.style.removeProperty("--y");
+          card.style.transform = "";
+        });
+      });
+
+      var bar = document.querySelector(".progress");
+      function updateProgress() {
+        var max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+      }
+      addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("in"); });
+      }, { threshold: 0.6 });
+      document.querySelectorAll("h2").forEach(function (h) { io.observe(h); });
     })();
+
+    (function initBoard() {
+  const cv = document.getElementById("board");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  const hero = cv.parentElement;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const G = 30, GOLD = "240,184,74", BG = "15,23,42";
+  const HW = ["0x1C8", "3.3V", "ADC 512", "I2C", "0b1011", "GPIO 4"];
+  const SW = ['{"t":28.4}', "200 OK", "GET /temp", "POST /api", "<div>", "JSON"];
+  const FONT = "11px ui-monospace, Consolas, monospace";
+  let W, H, traces = [], mx = -9999, my = -9999, last = 0;
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+  function pointAt(t, f) {
+    let d = f * t.len;
+    for (let i = 0; i < t.seg.length; i++) {
+      if (d <= t.seg[i]) {
+        const a = t.pts[i], b = t.pts[i + 1], k = d / t.seg[i];
+        return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+      }
+      d -= t.seg[i];
+    }
+    return t.pts[t.pts.length - 1];
+  }
+
+  function build() {
+    const dpr = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
+    W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    traces = [];
+    for (let i = 0; i < Math.max(10, W / 70); i++) {
+      let x = Math.round(Math.random() * W / G) * G, y = Math.round(Math.random() * H / G) * G;
+      const dir = Math.random() < 0.5 ? -1 : 1, pts = [[x, y]];
+      for (let s = 0; s < 4 + Math.random() * 3; s++) {
+        const n = (1 + Math.floor(Math.random() * 4)) * G;
+        if (s % 2 === 0) x += dir * n;
+        else { const dy = (Math.random() < 0.5 ? -1 : 1) * n; x += dir * n; y += dy; }
+        pts.push([x, y]);
+      }
+      const seg = []; let len = 0;
+      for (let j = 0; j < pts.length - 1; j++) {
+        const l = Math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1]);
+        seg.push(l); len += l;
+      }
+      const t = { pts, seg, len, f: Math.random(), v: (60 + Math.random() * 80) / len,
+                  hw: pick(HW), sw: pick(SW), win: i % 2 === 0, cf: 0, wf: 0 };
+      t.mid = pointAt(t, 0.5);
+      traces.push(t);
+    }
+  }
+
+  function near(t) {
+    let m = 1e9;
+    for (const p of t.pts) m = Math.min(m, Math.hypot(p[0] - mx, p[1] - my));
+    return Math.max(0, 1 - m / 220);
+  }
+
+  function drawChip(t, k) {
+    const [x, y] = t.mid;
+    ctx.fillStyle = `rgba(${BG},.95)`; ctx.fillRect(x - 13, y - 9, 26, 18);
+    ctx.strokeStyle = `rgba(${GOLD},${0.28 + 0.65 * Math.max(k, t.cf)})`; ctx.lineWidth = 1.5;
+    ctx.strokeRect(x - 13, y - 9, 26, 18);
+    ctx.beginPath();
+    for (let i = -1; i <= 1; i++) {
+      ctx.moveTo(x + i * 8, y - 9); ctx.lineTo(x + i * 8, y - 13);
+      ctx.moveTo(x + i * 8, y + 9); ctx.lineTo(x + i * 8, y + 13);
+    }
+    ctx.stroke();
+  }
+
+  function drawWindow(t, k) {
+    const [x, y] = t.pts[t.pts.length - 1];
+    ctx.fillStyle = `rgba(${BG},.95)`; ctx.fillRect(x - 18, y - 13, 36, 26);
+    ctx.strokeStyle = `rgba(${GOLD},${0.3 + 0.65 * Math.max(k, t.wf)})`; ctx.lineWidth = 1.5;
+    ctx.strokeRect(x - 18, y - 13, 36, 26);
+    ctx.beginPath();
+    ctx.moveTo(x - 18, y - 7); ctx.lineTo(x + 18, y - 7);
+    ctx.moveTo(x - 13, y + 8); ctx.lineTo(x - 6, y + 1); ctx.lineTo(x, y + 5);
+    ctx.lineTo(x + 6, y - 2); ctx.lineTo(x + 13, y + 3);
+    ctx.stroke();
+  }
+
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000 || 0, 0.05); last = now;
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.font = FONT;
+    for (const t of traces) {
+      const k = near(t), prev = t.f;
+      if (!still) t.f = (t.f + t.v * dt * (1 + 3 * k)) % 1;
+      if (prev < 0.5 && t.f >= 0.5) t.cf = 1;
+      if (t.f < prev) { t.wf = 1; t.hw = pick(HW); t.sw = pick(SW); }
+      t.cf = Math.max(0, t.cf - dt * 2); t.wf = Math.max(0, t.wf - dt * 2);
+
+      ctx.lineWidth = 2; ctx.strokeStyle = `rgba(${GOLD},${0.14 + 0.6 * k})`;
+      ctx.beginPath();
+      t.pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+      ctx.stroke();
+
+      const s0 = t.pts[0];
+      ctx.beginPath(); ctx.arc(s0[0], s0[1], 4, 0, 7); ctx.fillStyle = `rgba(${GOLD},${0.3 + 0.7 * k})`; ctx.fill();
+      ctx.beginPath(); ctx.arc(s0[0], s0[1], 8, 0, 7); ctx.lineWidth = 1; ctx.strokeStyle = `rgba(${GOLD},${0.2 + 0.4 * k})`; ctx.stroke();
+
+      drawChip(t, k);
+      if (t.win) drawWindow(t, k);
+      else { const e = t.pts[t.pts.length - 1]; ctx.beginPath(); ctx.arc(e[0], e[1], 4, 0, 7); ctx.fillStyle = `rgba(${GOLD},${0.3 + 0.7 * k})`; ctx.fill(); }
+
+      for (let i = 0; i < 10; i++) {
+        const q = pointAt(t, (((t.f - i * 0.006) % 1) + 1) % 1);
+        ctx.fillStyle = `rgba(255,217,138,${(1 - i / 10) * (0.7 + 0.3 * k)})`;
+        ctx.beginPath(); ctx.arc(q[0], q[1], 3.2 - i * 0.28, 0, 7); ctx.fill();
+      }
+      const hd = pointAt(t, t.f), soft = t.f >= 0.5;
+      if (soft) { ctx.fillStyle = "rgba(255,217,138,.95)"; ctx.fillRect(hd[0] - 4, hd[1] - 4, 8, 8); }
+      ctx.fillStyle = `rgba(255,217,138,${0.5 + 0.4 * k})`;
+      ctx.fillText(soft ? t.sw : t.hw, hd[0] + 10, hd[1] - 8);
+    }
+    if (!still) requestAnimationFrame(frame);
+  }
+
+  hero.addEventListener("pointermove", (e) => {
+    const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+  });
+  hero.addEventListener("pointerleave", () => { mx = my = -9999; });
+  addEventListener("resize", () => { build(); if (still) frame(0); });
+  build();
+  requestAnimationFrame(frame);
+})();
   </script>
 </body>
 </html>
