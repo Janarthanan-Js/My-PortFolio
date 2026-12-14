@@ -6,16 +6,13 @@
   <title>Janarthanan JS - ECE student and full-stack developer</title>
   <meta name="description" content="Portfolio of Janarthanan JS: web apps, backend with Node.js, and embedded hardware projects.">
 
-  <!-- Fonts. If you go offline, the fallbacks in style.css still look fine. -->
+ 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
-  <!-- TEMPORARY: hides every resume button and link because there is no resume yet.
-       When you have one: delete this whole <style> block, put the file in this folder
-       as resume.pdf, and keep resume: "resume.pdf" in script.js. -->
   <style>
     #resume-btn, #resume-btn-2, #nav-resume { display: none !important; }
   </style>
@@ -95,20 +92,17 @@
     <span>&copy; <span id="year"></span> <span data-text="name">Janarthanan JS</span></span>
   </footer>
 
-  <!-- All your content lives in script.js, so you rarely need to touch this file. -->
+
   <script src="script.js"></script>
 
-  <!-- "Let's build something together" opens a Gmail compose window for everyone.
-       script.js sets a normal mailto: link first; this runs right after it and replaces it.
-       Change TO and SUBJECT below if you want. -->
   <script>
     (function () {
-      var TO = "janarthanan.js@gmail.com";            // your email
-      var SUBJECT = "Hello from your portfolio";       // pre-filled subject line
+      var TO = "jsjanarthanan6@gmail.com";            
+      var SUBJECT = "Hello from your portfolio";       
       var cta = document.getElementById("cta-mail");
       cta.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(TO) +
                  "&su=" + encodeURIComponent(SUBJECT);
-      cta.target = "_blank";                           // open in a new tab
+      cta.target = "_blank";                          
       cta.rel = "noopener";
     })();
   </script>
