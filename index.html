@@ -6,6 +6,10 @@
   <title>Janarthanan JS - ECE student and full-stack developer</title>
   <meta name="description" content="Portfolio of Janarthanan JS: web apps, backend with Node.js, and embedded hardware projects.">
 
+  <!-- NEW: favicon with the letters "JS" (gold on dark slate), built-in SVG so no extra file is needed.
+       Colours: #0f172a background, #f0b84a letters. Change them inside the fill='%23...' values. -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%23f0b84a'%3EJS%3C/text%3E%3C/svg%3E">
+
   <!-- CHANGED: own share-preview tags (LinkedIn / WhatsApp / Twitter) instead of Bolt's default image.
        To use a custom 1200x630 banner later: add og-image.png next to index.html,
        point og:image + twitter:image at it, and set twitter:card to summary_large_image. -->
@@ -194,8 +198,8 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
 .about { max-width: 62ch; }
 .about-text { margin: 0; font-size: 1.15rem; }
 .about-text + .about-text { margin-top: 1rem; }   /* NEW: spacing between About paragraphs */
-.cta { display: inline-block; margin-bottom: 1.5rem; padding-bottom: .2rem; font: 800 clamp(1.8rem, 5vw, 3.4rem)/1.1 var(--font-head); color: var(--ink); text-decoration: none; border-bottom: 3px solid var(--gold); transition: color .2s, border-color .2s; }
-.cta:hover { color: var(--gold-soft); border-color: var(--gold-soft); }
+/* CHANGED: .cta is now plain text (not a link), so it has no hover/click behaviour */
+.cta { display: inline-block; margin: 0 0 1.5rem; padding-bottom: .2rem; font: 800 clamp(1.8rem, 5vw, 3.4rem)/1.1 var(--font-head); color: var(--ink); border-bottom: 3px solid var(--gold); }
 #contact { padding-bottom: 3rem; }
 /* CHANGED: contact links are now round icon buttons (Email, GitHub, LinkedIn, LeetCode) */
 .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; margin: 0; }
@@ -335,9 +339,10 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
 
     <section id="contact" class="section">
       <h2>Contact</h2>
-      <a class="cta" href="mailto:jsjanarthanan6@gmail.com">Let's build something together</a>
+      <p class="cta">Let's build something together</p>
       <div class="contact-links">
-        <a class="icon-link" href="mailto:jsjanarthanan6@gmail.com" aria-label="Email" title="jsjanarthanan6@gmail.com">
+        <!-- CHANGED: opens a Gmail compose window (To + Subject filled in) in a new tab instead of mailto: -->
+        <a class="icon-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=jsjanarthanan6@gmail.com&su=Hello%20Janarthanan" target="_blank" rel="noopener" aria-label="Email me on Gmail" title="Email me on Gmail">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
         </a>
         <a class="icon-link" href="https://github.com/Janarthanan-Js" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
