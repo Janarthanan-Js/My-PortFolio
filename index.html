@@ -5,20 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Janarthanan JS - ECE student and full-stack developer</title>
   <meta name="description" content="Portfolio of Janarthanan JS: web apps, backend with Node.js, and embedded hardware projects.">
-  <meta name="theme-color" content="#0f172a">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Janarthanan JS - ECE student and full-stack developer">
-  <meta property="og:description" content="Portfolio of Janarthanan JS: web apps, backend with Node.js, and embedded hardware projects.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23f0b84a'%3EJ%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- ============ STYLES (change colors at the top, in :root) ============ -->
   <style>
 /* ==========================================================
-   style.css (v5 - dark circuit theme, one flat background colour)
+   style.css (v6 - dark circuit theme, one flat background colour)
    Change colors and fonts in :root and the whole site follows.
    To change the background, edit --bg only.
    ========================================================== */
@@ -62,8 +56,6 @@ a:hover { color: #fff; }
 .site-header nav { display: flex; gap: 1.4rem; align-items: center; }
 .site-header nav a { color: var(--muted); text-decoration: none; }
 .site-header nav a:hover { color: var(--gold-soft); }
-.site-header nav .nav-resume { color: var(--gold-soft); border: 1px solid rgba(240, 184, 74, 0.6); padding: .1rem .85rem; border-radius: 999px; }
-.site-header nav .nav-resume:hover { background: rgba(240, 184, 74, 0.15); color: #fff; }
 .progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 0; background: var(--gold); box-shadow: 0 0 12px 1px rgba(240, 184, 74, 0.8); }
 
 /* ---------- Layout ---------- */
@@ -80,11 +72,7 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
 /* Soft fade of the background colour behind the text so the words stay readable */
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 80% at 20% 50%, rgba(15, 23, 42, 0.92), transparent 70%); }
 .hero-inner { position: relative; z-index: 1; width: 100%; max-width: var(--max); margin: 0 auto; padding: 4rem 1.25rem; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
-.hero-text {
-  min-width: 0; padding: 1.8rem 2rem; margin: -1.8rem -2rem;
-  background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-  border-radius: 18px;
-}
+.hero-text { min-width: 0; }
 
 .status { display: inline-flex; align-items: center; gap: .6rem; margin: 0 0 1.5rem; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(11, 18, 32, 0.7); color: var(--muted); font-size: .95rem; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 10px 3px rgba(255, 217, 138, 0.7); animation: blink 2s ease-in-out infinite; }
@@ -93,7 +81,7 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
 .hero h1 { font: 800 clamp(2.2rem, 6.6vw, 4.9rem)/.95 var(--font-head); letter-spacing: -0.03em; margin: 0 0 1.2rem; }
 @media (min-width: 761px) { .hero h1 { white-space: nowrap; } }
 .tagline { font: 600 clamp(1.3rem, 3.2vw, 2.1rem)/1.25 var(--font-head); color: var(--gold-soft); max-width: 24ch; margin: 0 0 1.2rem; }
-.lead { max-width: 54ch; color: #cbd5e1; font-size: 1.15rem; margin: 0 0 2.2rem; }
+.lead { max-width: 54ch; color: var(--muted); font-size: 1.15rem; margin: 0 0 2.2rem; }
 
 .actions { display: flex; gap: .8rem; flex-wrap: wrap; }
 .btn { display: inline-block; padding: .75rem 1.4rem; border-radius: 8px; border: 1.5px solid rgba(240, 184, 74, 0.6); color: var(--gold-soft); font-weight: 500; text-decoration: none; background: rgba(11, 18, 32, 0.5); transition: background .2s, color .2s, border-color .2s; }
@@ -179,14 +167,10 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
 /* ---------- About / Contact / Footer ---------- */
 .about { max-width: 62ch; }
 .about-text { margin: 0; font-size: 1.15rem; }
-.about .btn { margin-top: 1.5rem; }
 .cta { display: inline-block; margin-bottom: 1.5rem; padding-bottom: .2rem; font: 800 clamp(1.8rem, 5vw, 3.4rem)/1.1 var(--font-head); color: var(--ink); text-decoration: none; border-bottom: 3px solid var(--gold); transition: color .2s, border-color .2s; }
 .cta:hover { color: var(--gold-soft); border-color: var(--gold-soft); }
 #contact { padding-bottom: 3rem; }
 .contact-links { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 1.2rem; }
-.icon-link { display: grid; place-items: center; width: 56px; height: 56px; border: 1.5px solid rgba(240, 184, 74, 0.5); border-radius: 14px; background: var(--bg-deep); color: var(--gold-soft); transition: background .2s, border-color .2s, color .2s, transform .2s; }
-.icon-link svg { width: 26px; height: 26px; }
-.icon-link:hover, .icon-link:focus-visible { background: rgba(240, 184, 74, 0.15); border-color: var(--gold); color: #fff; transform: translateY(-3px); }
 .site-footer { padding: 3.5rem 1.25rem 2rem; color: var(--muted); font-size: .9rem; }
 
 @media (max-width: 1000px) { .hero-inner { gap: 2rem; } }
@@ -194,7 +178,6 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
 /* ---------- Mobile ---------- */
 @media (max-width: 760px) {
   .hero-inner { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2.5rem; }
-  .hero-text { padding: 1.2rem; margin: -1.2rem; }
   .profile { order: -1; width: min(280px, 78vw); margin: 0 auto; }
   .profile-ring, .pc-coord { display: none; }
   .pc-tag { letter-spacing: .1em; }
@@ -210,28 +193,16 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
   h2::after { transition: none; }
   * { transition: none !important; }
 }
-  </style>
-  <noscript><style>h2::after { width: 120px; }</style></noscript>
 
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Janarthanan JS",
-  "jobTitle": "Electronics and Communication Engineering student and full-stack developer",
-  "email": "jsjanarthanan6@gmail.com",
-  "sameAs": [
-    "https://github.com/Janarthanan-Js",
-    "https://www.linkedin.com/in/janarthanan-js-4aa9b237b/",
-    "https://leetcode.com/u/Janarthanan_Js/"
-  ]
-}
-  </script>
+  </style>
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
 </head>
 <body>
 
   <header class="site-header">
-    <a class="brand" href="#top">Janarthanan JS</a>
+    <a class="brand" href="#top" data-text="name">Janarthanan JS</a>
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
@@ -241,15 +212,14 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
     <div class="progress" aria-hidden="true"></div>
   </header>
 
-  <!-- ============ HERO ============ -->
   <section class="hero" id="top">
     <canvas id="board" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <div class="hero-text">
-        <p class="status"><span class="dot"></span><span>Open to internships and collaborations</span></p>
-        <h1>Janarthanan JS</h1>
-        <p class="tagline">I build web apps and the hardware they talk to.</p>
-        <p class="lead">An ECE student passionate about both software development and hardware engineering. I build software applications, explore embedded systems, and design PCBs to turn innovative ideas into real-world solutions.</p>
+        <p class="status"><span class="dot"></span><span data-text="status">Open to internships</span></p>
+        <h1 data-text="name">Janarthanan JS</h1>
+        <p class="tagline" data-text="headline">I build web apps and the hardware they talk to.</p>
+        <p class="lead" data-text="intro">An ECE student passionate about both software development and hardware engineering. I build software applications, explore embedded systems, and design PCBs to turn innovative ideas into real-world solutions.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#projects">See my projects</a>
           <a class="btn" href="https://github.com/Janarthanan-Js" target="_blank" rel="noopener">GitHub</a>
@@ -264,10 +234,9 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
             <span class="pc-tag">PROFILE_01</span>
             <span class="pc-tag pc-right"><i class="pc-dot"></i>ONLINE</span>
           </div>
-          <!-- Photo: keep the file next to this page. Change src if your file has another name. -->
-          <figure class="avatar" id="avatar"><img src="profile.png" alt="Photo of Janarthanan JS"></figure>
+          <figure class="avatar" id="avatar"></figure>
           <div class="pc-row">
-            <span class="pc-tag pc-name">Janarthanan JS</span>
+            <span class="pc-tag pc-name" data-text="name">Janarthanan JS</span>
             <span class="pc-tag pc-right pc-role">DEVELOPER / ENGINEER</span>
           </div>
         </div>
@@ -278,217 +247,174 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
 
   <main>
 
-    <!-- ============ PROJECTS (edit the text directly) ============ -->
     <section id="projects" class="section">
       <h2>Projects</h2>
       <div class="project-list">
         <article class="project">
           <h3><a href="https://github.com/Janarthanan-Js/Chef-Gemini" target="_blank" rel="noopener">Chef-Gemini</a></h3>
-          <p>Developed a React-based recipe discovery application that helps users generate creative meal ideas based on the ingredients they have available. Users can enter ingredients and receive recipe suggestions, making meal planning easier and reducing food waste.</p>
-          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Api Integration</li></ul>
-        </article>
-        <article class="project">
-          <h3><a href="https://github.com/Janarthanan-Js/SmartRoomMonitor-PCB-design-" target="_blank" rel="noopener">Smart Room Monitor PCB design</a></h3>
-          <p>The Smart Room Environment Monitor is an embedded hardware project designed to monitor environmental parameters such as temperature, humidity, and atmospheric pressure. The PCB integrates an ESP32 module, a BME280 sensor interface, and an OLED display interface into a compact board. It is designed using KiCad with the goal of creating a practical, manufacturable embedded system.</p>
-          <ul class="tags"><li>KiCad</li><li>PCB Design</li></ul>
+          <p>A React-based recipe discovery app: enter the ingredients you already have and get creative meal suggestions back, powered by the Gemini API. Built to make meal planning easier and cut food waste.</p>
+          <ul class="tags"><li>React</li><li>JavaScript</li><li>Gemini API</li><li>HTML</li><li>CSS</li></ul>
         </article>
         <article class="project">
           <h3><a href="https://github.com/Janarthanan-Js" target="_blank" rel="noopener">Knee Osteoarthritis Screening</a></h3>
-          <p>Image model that grades knee X-rays from KL0 to KL4, exported to TFLite.</p>
+          <p>Deep learning model that grades knee X-rays across the KL0&ndash;KL4 severity scale using MobileNetV2, exported to TensorFlow Lite so screening can run on low-end mobile devices.</p>
           <ul class="tags"><li>Python</li><li>MobileNetV2</li><li>TensorFlow Lite</li><li>Keras</li></ul>
         </article>
         <article class="project">
-          <h3><a href="https://www.linkedin.com/feed/update/urn:li:activity:7434534708300038144/" target="_blank" rel="noopener">Automated Alarm System</a></h3>
-          <p>Developed an Automated Alarm System focused on safety, real-time detection, and smart alerts. This project enhanced our practical knowledge in sensors, microcontrollers, and system integration.</p>
-          <ul class="tags"><li>Arduino</li><li>Ultrasonic Sensor</li><li>Buzzer</li><li>LEDs</li></ul>
+          <h3><a href="https://github.com/Janarthanan-Js/LabStock" target="_blank" rel="noopener">Labstock</a></h3>
+          <p>A lab inventory app that lets college lab admins, instructors, assistants and students catalog, track, borrow, inspect and maintain electronic components, microcontrollers, sensors and bench instrumentation.</p>
+          <ul class="tags"><li>TypeScript</li><li>JavaScript</li></ul>
         </article>
         <article class="project">
-          <h3><a href="https://github.com/Janarthanan-Js/LabStock" target="_blank" rel="noopener">Labstock</a></h3>
-          <p>Developed an App that empowers college lab administrators, instructors, lab assistants, and students to seamlessly catalog, track, borrow, inspect, and maintain electronic components, microcontrollers, development boards, sensors, and bench instrumentation.</p>
-          <ul class="tags"><li>TypeScript</li><li>JavaScript</li></ul>
+          <h3><a href="https://github.com/Janarthanan-Js/SmartRoomMonitor-PCB-design-" target="_blank" rel="noopener">Smart Room Monitor PCB</a></h3>
+          <p>A compact PCB integrating an ESP32 module, BME280 sensor interface and OLED display interface to monitor temperature, humidity and pressure. Designed in KiCad as a practical, manufacturable embedded system.</p>
+          <ul class="tags"><li>KiCad</li><li>PCB Design</li><li>ESP32</li></ul>
+        </article>
+        <article class="project">
+          <h3><a href="https://www.linkedin.com/feed/update/urn:li:activity:7434534708300038144/" target="_blank" rel="noopener">Automated Alarm System</a></h3>
+          <p>An Arduino-based safety system with real-time ultrasonic detection and smart alerts. I wrote the sensor and alert logic in C, integrating the ultrasonic sensor, buzzer and LEDs on the microcontroller.</p>
+          <ul class="tags"><li>Arduino</li><li>C</li><li>Ultrasonic Sensor</li></ul>
         </article>
       </div>
     </section>
 
-    <!-- ============ SKILLS ============ -->
     <section id="skills" class="section">
       <h2>Skills</h2>
       <p class="hint">Hover or tap a chip to power it on.</p>
-      <div class="skill-list">
-        <div class="skill-group">
-          <h3>Languages</h3>
-          <div class="chips">
-            <button type="button" class="chip" aria-pressed="false">
-              <span class="chip-led" aria-hidden="true"></span>
-              <span class="chip-name">C</span>
-              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Developed an Automated Alarm System using C on Arduino.</span></span>
-            </button>
-            <button type="button" class="chip" aria-pressed="false">
-              <span class="chip-led" aria-hidden="true"></span>
-              <span class="chip-name">C++</span>
-              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Solved problems on LeetCode and HackerRank using C++.</span></span>
-            </button>
-            <button type="button" class="chip" aria-pressed="false">
-              <span class="chip-led" aria-hidden="true"></span>
-              <span class="chip-name">Python</span>
-              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Developed a knee osteoarthritis screening model using MobileNetV2 and TensorFlow Lite.</span></span>
-            </button>
-            <button type="button" class="chip" aria-pressed="false">
-              <span class="chip-led" aria-hidden="true"></span>
-              <span class="chip-name">JavaScript</span>
-              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Developed KitKat-3D Website by integrating HTML, CSS, and JavaScript for a responsive and interactive user experience.</span></span>
-            </button>
-            <button type="button" class="chip" aria-pressed="false">
-              <span class="chip-led" aria-hidden="true"></span>
-              <span class="chip-name">TypeScript</span>
-              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Developed a TypeScript-based Pizza Ordering System</span></span>
-            </button>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>Web</h3>
-          <div class="chips">
-            <button type="button" class="chip" aria-pressed="false">
-              <span class="chip-led" aria-hidden="true"></span>
-              <span class="chip-name">Node.js</span>
-              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Backend runtime for my web apps.</span></span>
-            </button>
-            <button type="button" class="chip" aria-pressed="false">
-              <span class="chip-led" aria-hidden="true"></span>
-              <span class="chip-name">React</span>
-              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Developed a React-based recipe discovery application that helps users generate creative meal ideas based on the ingredients they have available.</span></span>
-            </button>
-            <button type="button" class="chip" aria-pressed="false">
-              <span class="chip-led" aria-hidden="true"></span>
-              <span class="chip-name">HTML</span>
-              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Designed and structured web pages for various projects.</span></span>
-            </button>
-            <button type="button" class="chip" aria-pressed="false">
-              <span class="chip-led" aria-hidden="true"></span>
-              <span class="chip-name">CSS</span>
-              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Styled web pages for various projects.</span></span>
-            </button>
-            <button type="button" class="chip" aria-pressed="false">
-              <span class="chip-led" aria-hidden="true"></span>
-              <span class="chip-name">MySQL</span>
-              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Managed databases for various projects.</span></span>
-            </button>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h3>Tools</h3>
-          <div class="chips">
-            <button type="button" class="chip" aria-pressed="false">
-              <span class="chip-led" aria-hidden="true"></span>
-              <span class="chip-name">Git</span>
-              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Used for version control in various projects.</span></span>
-            </button>
-            <button type="button" class="chip" aria-pressed="false">
-              <span class="chip-led" aria-hidden="true"></span>
-              <span class="chip-name">VS Code</span>
-              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Primary code editor for development.</span></span>
-            </button>
-            <button type="button" class="chip" aria-pressed="false">
-              <span class="chip-led" aria-hidden="true"></span>
-              <span class="chip-name">KiCad</span>
-              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Designed my ESP32 dev board PCB.</span></span>
-            </button>
-            <button type="button" class="chip" aria-pressed="false">
-              <span class="chip-led" aria-hidden="true"></span>
-              <span class="chip-name">LTspice</span>
-              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Used for circuit simulation and analysis.</span></span>
-            </button>
-            <button type="button" class="chip" aria-pressed="false">
-              <span class="chip-led" aria-hidden="true"></span>
-              <span class="chip-name">GitHub</span>
-              <span class="chip-status"><span class="chip-idle">standby</span><span class="chip-note">Hosted and collaborated on projects using GitHub.</span></span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <div id="skill-list" class="skill-list"></div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
     <section id="about" class="section">
       <h2>About</h2>
       <div class="about">
-        <p class="about-text">I&#x27;m an Electronics and Communication Engineering student who enjoys building useful things end to end: a backend API, the interface on top, and sometimes the circuit board underneath. My goal is to become a skilled software developer and ship products people actually use.</p>
+        <p class="about-text">I'm an Electronics and Communication Engineering student who enjoys building useful things end to end: a backend API, the interface on top, and sometimes the circuit board underneath. My goal is to become a skilled software developer and ship products people actually use.</p>
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
     <section id="contact" class="section">
       <h2>Contact</h2>
-      <a class="cta" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jsjanarthanan6%40gmail.com&amp;su=Hello%20from%20your%20portfolio" target="_blank" rel="noopener">Let's build something together</a>
-      <div class="contact-links">
-        <a class="icon-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jsjanarthanan6%40gmail.com&amp;su=Hello%20from%20your%20portfolio" target="_blank" rel="noopener" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></a>
-        <a class="icon-link" href="https://github.com/Janarthanan-Js" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
-        <a class="icon-link" href="https://www.linkedin.com/in/janarthanan-js-4aa9b237b/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg></a>
-        <a class="icon-link" href="https://leetcode.com/u/Janarthanan_Js/" target="_blank" rel="noopener" aria-label="LeetCode" title="LeetCode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3.5L5.8 13.2v3l3.8 3.8h3"/><path d="M12 12.5h8"/></svg></a>
-      </div>
+      <a class="cta" href="mailto:jsjanarthanan6@gmail.com">Let's build something together</a>
+      <p class="contact-links">
+        <a href="mailto:jsjanarthanan6@gmail.com">jsjanarthanan6@gmail.com</a>
+        <a href="https://github.com/Janarthanan-Js" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/janarthanan-js-4aa9b237b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://leetcode.com/u/Janarthanan_Js/" target="_blank" rel="noopener">LeetCode</a>
+      </p>
     </section>
 
   </main>
 
   <footer class="site-footer">
-    <span>&copy; <span id="year">2026</span> Janarthanan JS</span>
+    <span>&copy; <span id="year"></span> <span data-text="name">Janarthanan JS</span></span>
   </footer>
 
-  <!-- ============ SCRIPT: effects only (all content above is plain HTML) ============ -->
   <script>
-    (function () {
-      var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SITE = {
+  name: "Janarthanan JS",
+  status: "Open to internships and collaborations",
+  photo: "profile.png",
+  github: "https://github.com/Janarthanan-Js",
 
-      document.getElementById("year").textContent = new Date().getFullYear();
+  skills: [
+    { group: "Languages", items: [
+      ["C", "Wrote the sensor and alert logic for my Arduino alarm system."],
+      ["C++", "Solved problems on LeetCode and HackerRank in C++."],
+      ["Python", "Trained and exported my knee X-ray grading model with Keras and TFLite."],
+      ["JavaScript", "Built Chef-Gemini and the KitKat-3D website with it."],
+      ["TypeScript", "Built a pizza ordering system and my Labstock inventory app."],
+    ]},
+    { group: "Web", items: [
+      ["React", "Built 5 React apps, including Chef-Gemini and Assembly Endgame."],
+      ["Node.js", "Backend runtime for my web apps and APIs."],
+      ["HTML", "Hand-coded the markup for this portfolio."],
+      ["CSS", "Wrote this site's dark circuit theme from scratch."],
+      ["MySQL", "Store and query data for my web apps."],
+    ]},
+    { group: "Tools", items: [
+      ["Git", "Version control across all my projects."],
+      ["KiCad", "Designed my ESP32 dev board and Smart Room Monitor PCB."],
+      ["LTspice", "Simulated and analyzed circuits before building them."],
+    ]},
+  ],
+};
 
-      document.querySelectorAll(".chip").forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          var on = chip.classList.toggle("on");
-          chip.setAttribute("aria-pressed", String(on));
-        });
-      });
+function esc(text) {
+  const el = document.createElement("div");
+  el.textContent = text;
+  return el.innerHTML;
+}
 
-      var avatar = document.getElementById("avatar");
-      var img = avatar.querySelector("img");
-      function showInitials() { avatar.innerHTML = '<span class="avatar-initials">JJ</span>'; }
-      if (img) {
-        img.addEventListener("error", showInitials);
-        if (img.complete && img.naturalWidth === 0) showInitials();
-      }
+document.querySelectorAll("[data-text]").forEach((el) => {
+  const value = SITE[el.dataset.text];
+  if (value) el.textContent = value;
+});
 
-      document.querySelectorAll(".project").forEach(function (card) {
-        card.addEventListener("pointermove", function (e) {
-          var r = card.getBoundingClientRect();
-          card.style.setProperty("--x", e.clientX - r.left + "px");
-          card.style.setProperty("--y", e.clientY - r.top + "px");
-          if (!reduceMotion) {
-            var rx = (0.5 - (e.clientY - r.top) / r.height) * 8;
-            var ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
-            card.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
-          }
-        });
-        card.addEventListener("pointerleave", function () {
-          card.style.removeProperty("--x");
-          card.style.removeProperty("--y");
-          card.style.transform = "";
-        });
-      });
+document.getElementById("skill-list").innerHTML = SITE.skills
+  .map(
+    (g) => `
+      <div class="skill-group">
+        <h3>${esc(g.group)}</h3>
+        <div class="chips">
+          ${g.items
+            .map(
+              ([name, note]) => `
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-led" aria-hidden="true"></span>
+              <span class="chip-name">${esc(name)}</span>
+              <span class="chip-status">
+                <span class="chip-idle">standby</span>
+                <span class="chip-note">${esc(note)}</span>
+              </span>
+            </button>`
+            )
+            .join("")}
+        </div>
+      </div>`
+  )
+  .join("");
 
-      var bar = document.querySelector(".progress");
-      function updateProgress() {
-        var max = document.documentElement.scrollHeight - innerHeight;
-        bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
-      }
-      addEventListener("scroll", updateProgress, { passive: true });
-      updateProgress();
+document.querySelectorAll(".chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    const on = chip.classList.toggle("on");
+    chip.setAttribute("aria-pressed", String(on));
+  });
+});
 
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("in"); });
-      }, { threshold: 0.6 });
-      document.querySelectorAll("h2").forEach(function (h) { io.observe(h); });
-    })();
+document.getElementById("year").textContent = new Date().getFullYear();
 
-    (function initBoard() {
+const avatar = document.getElementById("avatar");
+const initials = SITE.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+function showInitials() {
+  avatar.innerHTML = `<span class="avatar-initials">${esc(initials)}</span>`;
+}
+if (SITE.photo) {
+  avatar.innerHTML = `<img src="${esc(SITE.photo)}" alt="Photo of ${esc(SITE.name)}">`;
+  avatar.querySelector("img").addEventListener("error", showInitials);
+} else {
+  showInitials();
+}
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+document.querySelectorAll(".project").forEach((card) => {
+  card.addEventListener("pointermove", (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--x", e.clientX - r.left + "px");
+    card.style.setProperty("--y", e.clientY - r.top + "px");
+    if (!reduceMotion) {
+      const rx = (0.5 - (e.clientY - r.top) / r.height) * 8;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    }
+  });
+  card.addEventListener("pointerleave", () => {
+    card.style.removeProperty("--x");
+    card.style.removeProperty("--y");
+    card.style.transform = "";
+  });
+});
+
+(function initBoard() {
   const cv = document.getElementById("board");
   if (!cv) return;
   const ctx = cv.getContext("2d");
@@ -615,6 +541,27 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
   build();
   requestAnimationFrame(frame);
 })();
+
+const nameEl = document.querySelector(".hero h1");
+nameEl.setAttribute("aria-label", nameEl.textContent);
+nameEl.innerHTML = [...nameEl.textContent]
+  .map((ch, i) => `<span class="ch" aria-hidden="true" style="--i:${i}">${esc(ch)}</span>`)
+  .join("");
+
+const bar = document.querySelector(".progress");
+function updateProgress() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+}
+addEventListener("scroll", updateProgress, { passive: true });
+updateProgress();
+
+const io = new IntersectionObserver(
+  (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("in")),
+  { threshold: 0.6 }
+);
+document.querySelectorAll("h2").forEach((h) => io.observe(h));
+
   </script>
 </body>
 </html>
