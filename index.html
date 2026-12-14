@@ -80,7 +80,7 @@
 
     <section id="contact" class="section">
       <h2>Contact</h2>
-      <a class="cta" id="cta-mail" href="mailto:jsjanarthanan6@gmail.com">Let's build something together</a>
+      <a class="cta" id="cta-mail" href="mailto:janarthanan.js@gmail.com">Let's build something together</a>
       <!-- One row of links. The inner span is filled by script.js (email, GitHub, LinkedIn);
            the LeetCode link is written here directly, so no change is needed in script.js. -->
       <p class="contact-links">
@@ -97,5 +97,20 @@
 
   <!-- All your content lives in script.js, so you rarely need to touch this file. -->
   <script src="script.js"></script>
+
+  <!-- "Let's build something together" opens a Gmail compose window for everyone.
+       script.js sets a normal mailto: link first; this runs right after it and replaces it.
+       Change TO and SUBJECT below if you want. -->
+  <script>
+    (function () {
+      var TO = "janarthanan.js@gmail.com";            // your email
+      var SUBJECT = "Hello from your portfolio";       // pre-filled subject line
+      var cta = document.getElementById("cta-mail");
+      cta.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(TO) +
+                 "&su=" + encodeURIComponent(SUBJECT);
+      cta.target = "_blank";                           // open in a new tab
+      cta.rel = "noopener";
+    })();
+  </script>
 </body>
 </html>
