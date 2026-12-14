@@ -194,6 +194,39 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
 .chip:hover .chip-idle, .chip:focus-visible .chip-idle, .chip.on .chip-idle { opacity: 0; transform: translateY(-6px); }
 .chip:hover .chip-note, .chip:focus-visible .chip-note, .chip.on .chip-note { opacity: 1; transform: none; }
 
+/* ---------- Education: one card per school, newest first ---------- */
+.edu-list { display: grid; gap: 1.25rem; }
+/* CHANGED: each card is now [logo] + [text body] side by side */
+.edu-item {
+  display: flex; align-items: center; gap: 1.25rem;
+  padding: 1.5rem 1.6rem; border-radius: var(--radius);
+  border: 1px solid var(--line); border-left: 4px solid var(--gold);
+  background: var(--panel); transition: border-color .2s;
+}
+.edu-item:hover { border-color: rgba(240, 184, 74, 0.75); }
+.edu-body { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr auto; gap: .4rem 1.5rem; align-items: center; }
+.edu-body h3 { margin: 0; }
+.edu-year { font: 500 .9rem ui-monospace, Consolas, monospace; letter-spacing: .08em; color: var(--gold-soft); white-space: nowrap; }
+.edu-meta { grid-column: 1 / -1; margin: 0; color: var(--muted); }
+.edu-body .tags { grid-column: 1 / -1; }
+
+/* NEW: logo box. White backing so any school logo stays readable on the dark theme.
+   If the image file is missing, JS swaps it for an initials badge (.fallback). */
+.edu-logo {
+  flex: none; width: 72px; height: 72px; border-radius: 14px; overflow: hidden;
+  display: grid; place-items: center; background: #fff; padding: 6px;
+}
+.edu-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.edu-logo.fallback {
+  background: var(--bg-deep); border: 1px solid rgba(240, 184, 74, 0.6); padding: 0;
+  font: 800 1.05rem var(--font-head); letter-spacing: .02em; color: var(--gold-soft);
+}
+@media (max-width: 760px) {
+  .edu-item { align-items: flex-start; gap: 1rem; padding: 1.2rem; }
+  .edu-logo { width: 56px; height: 56px; border-radius: 12px; }
+  .edu-body { grid-template-columns: 1fr; }
+}
+
 /* ---------- About / Contact / Footer ---------- */
 .about { max-width: 62ch; }
 .about-text { margin: 0; font-size: 1.15rem; }
@@ -246,6 +279,7 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -326,6 +360,36 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
       <h2>Skills</h2>
       <p class="hint">Hover or tap a chip to power it on.</p>
       <div id="skill-list" class="skill-list"></div>
+    </section>
+
+    <!-- Education section. Copy an <article class="edu-item"> to add an entry.
+         data-logo     = logo file name inside the folder set by SITE.logoDir (default "logos/")
+         data-initials = letters shown if the logo file is missing -->
+    <section id="education" class="section">
+      <h2>Education</h2>
+      <div class="edu-list">
+        <article class="edu-item" data-logo="velammal.png" data-initials="VCET">
+          <div class="edu-body">
+            <h3>Velammal College of Engineering and Technology</h3>
+            <span class="edu-year">2025 &ndash; 2029</span>
+            <p class="edu-meta">Electronics and Communication Engineering</p>
+          </div>
+        </article>
+        <article class="edu-item" data-logo="geetha.png" data-initials="GM">
+          <div class="edu-body">
+            <h3>Geetha Matric Higher Secondary School</h3>
+            <p class="edu-meta">HSC (Class 12)</p>
+            <ul class="tags"><li>566 / 600</li><li>School First</li></ul>
+          </div>
+        </article>
+        <article class="edu-item" data-logo="prajna.png" data-initials="PM">
+          <div class="edu-body">
+            <h3>Prajna Matric and Higher Secondary School</h3>
+            <p class="edu-meta">SSLC (Class 10)</p>
+            <ul class="tags"><li>473 / 500</li><li>School Third</li></ul>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="about" class="section">
