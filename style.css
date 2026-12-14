@@ -67,7 +67,8 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 10px 3px rgba(255, 217, 138, 0.7); animation: blink 2s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: .35; } }
 
-.hero h1 { font: 800 clamp(2.6rem, 7.2vw, 5.6rem)/.95 var(--font-head); letter-spacing: -0.03em; margin: 0 0 1.2rem; overflow-wrap: anywhere; }
+.hero h1 { font: 800 clamp(2.2rem, 6.6vw, 4.9rem)/.95 var(--font-head); letter-spacing: -0.03em; margin: 0 0 1.2rem; }
+@media (min-width: 761px) { .hero h1 { white-space: nowrap; } }
 .tagline { font: 600 clamp(1.3rem, 3.2vw, 2.1rem)/1.25 var(--font-head); color: var(--gold-soft); max-width: 24ch; margin: 0 0 1.2rem; }
 .lead { max-width: 54ch; color: var(--muted); font-size: 1.15rem; margin: 0 0 2.2rem; }
 
@@ -88,7 +89,7 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
 }
 
 /* ---------- Profile card: tilted ID card with a photo inside ---------- */
-.profile { position: relative; width: clamp(250px, 27vw, 340px); display: flex; flex-direction: column; align-items: center; }
+.profile { position: relative; width: clamp(240px, 24vw, 310px); display: flex; flex-direction: column; align-items: center; }
 .profile-ring { position: absolute; left: 50%; top: 46%; width: 125%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid rgba(240, 184, 74, 0.16); pointer-events: none; }
 .profile-ring::after { content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 1px dashed rgba(240, 184, 74, 0.14); }
 .profile-card {
@@ -171,6 +172,8 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
 #contact { padding-bottom: 3rem; }
 .contact-links { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 1.2rem; }
 .site-footer { padding: 3.5rem 1.25rem 2rem; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 1000px) { .hero-inner { gap: 2rem; } }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 760px) {
