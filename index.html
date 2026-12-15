@@ -373,11 +373,13 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
             <h3>Velammal College of Engineering and Technology</h3>
             <span class="edu-year">2025 &ndash; 2029</span>
             <p class="edu-meta">Electronics and Communication Engineering</p>
+            <ul class="tags"><li>CGPA 9.2</li></ul>
           </div>
         </article>
         <article class="edu-item" data-logo="geetha.png" data-initials="GM">
           <div class="edu-body">
             <h3>Geetha Matric Higher Secondary School</h3>
+            <span class="edu-year">2024 &ndash; 2025</span>
             <p class="edu-meta">HSC (Class 12)</p>
             <ul class="tags"><li>566 / 600</li><li>School First</li></ul>
           </div>
@@ -385,6 +387,7 @@ h3 { font: 600 1.2rem/1.3 var(--font-head); margin: 0 0 .5rem; }
         <article class="edu-item" data-logo="prajna.png" data-initials="PM">
           <div class="edu-body">
             <h3>Prajna Matric and Higher Secondary School</h3>
+            <span class="edu-year">2022 &ndash; 2023</span>
             <p class="edu-meta">SSLC (Class 10)</p>
             <ul class="tags"><li>473 / 500</li><li>School Third</li></ul>
           </div>
@@ -432,6 +435,7 @@ const SITE = {
   name: "Janarthanan JS",
   status: "Open to internships and collaborations",
   photo: "profile.png",
+  logoDir: "logos/",   // NEW: folder (next to index.html) that holds the college/school logo files
   github: "https://github.com/Janarthanan-Js",
 
   skills: [
@@ -500,6 +504,24 @@ document.querySelectorAll(".chip").forEach((chip) => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* NEW: add a logo to every education card. Shows the image from SITE.logoDir + data-logo;
+   if the file is missing it falls back to the initials badge from data-initials. */
+document.querySelectorAll(".edu-item[data-logo]").forEach((item) => {
+  const box = document.createElement("div");
+  box.className = "edu-logo";
+  const showInitials = () => {
+    box.classList.add("fallback");
+    box.textContent = item.dataset.initials || "";
+  };
+  const img = new Image();
+  img.alt = "";                       // decorative: the school name is already in the heading
+  img.loading = "lazy";
+  img.addEventListener("error", showInitials);
+  img.src = SITE.logoDir + item.dataset.logo;
+  box.appendChild(img);
+  item.prepend(box);
+});
 
 const avatar = document.getElementById("avatar");
 const initials = SITE.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
